@@ -14,6 +14,19 @@ Small command-line utility that shows the total, used and free space of the driv
 
 It runs on macOS, Linux and Windows (PowerShell and cmd), needs Python 3.9 or newer and has no third-party dependencies.
 
+## Quick start
+
+Requirement: Python 3.9 or newer. Check it with `python3 --version` (macOS and Linux) or `python --version` (Windows). No other prior installation is needed.
+
+1. Get the code: `git clone https://github.com/fpinero/freesize.git`, or download and unzip the source code from the [latest release](https://github.com/fpinero/freesize/releases/latest).
+2. Enter the folder: `cd freesize` (`freesize-0.1.0` or similar if you downloaded the zip)
+3. Run the installer:
+   - macOS and Linux: `python3 install.py`
+   - Windows: `python install.py` (or `py install.py` if only the `py` launcher works)
+4. Open a new terminal and run `freesize`.
+
+Keep that folder: running `install.py --uninstall` from it removes freesize later.
+
 ## Installation
 
 Clone the repository and run the installer with the Python you want freesize to use. Nothing is installed system wide and no administrator rights are needed.
