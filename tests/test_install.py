@@ -172,6 +172,7 @@ class InstallFlowTest(unittest.TestCase):
             self.assertTrue(os.path.exists(layout.launcher))
 
 
+@unittest.skipIf(sys.platform == "win32", "rc files are only edited on macOS and Linux")
 class PosixEditorTest(unittest.TestCase):
     def test_rc_round_trip(self):
         with tempfile.TemporaryDirectory() as home:
