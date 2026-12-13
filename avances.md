@@ -2,6 +2,12 @@
 
 Cuaderno de bitácora append-only en orden cronológico inverso (la entrada más reciente arriba). No se modifican ni eliminan entradas anteriores.
 
+## 2026-12-13: Release v0.1.1
+
+- Se añadió al `README.md` la sección "Quick start" con los pasos de instalación (PR #3).
+- Versión subida a 0.1.1 en `freesize/__init__.py`, para que el zip de la release incluya el README nuevo y `freesize --version` coincida con la etiqueta.
+- Verificación: tests en local, CI en verde en la PR y `freesize --version` devuelve 0.1.1.
+
 ## 2026-12-13: Release v0.1.0
 
 - PR #1 (`feature/project-init`) integrada en `main` con merge commit `e9a471b`, tras pasar los 12 checks. La CI de `main` también quedó en verde.
