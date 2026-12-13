@@ -259,12 +259,23 @@ def _broadcast_environment_change() -> None:
     import ctypes
     from ctypes import wintypes
 
-    result = wintypes.DWORD()
-    ctypes.windll.user32.SendMessageTimeoutW(
-        0xFFFF,  # HWND_BROADCAST
+    send = ctypes.windll.user32.SendMessageTimeoutW
+    send.argtypes = [
+        wintypes.HWND,
+        wintypes.UINT,
+        wintypes.WPARAM,
+        wintypes.LPCWSTR,
+        wintypes.UINT,
+        wintypes.UINT,
+        ctypes.POINTER(ctypes.c_size_t),  # PDWORD_PTR: pointer sized
+    ]
+    send.restype = wintypes.LPARAM
+    result = ctypes.c_size_t()
+    send(
+        wintypes.HWND(0xFFFF),  # HWND_BROADCAST
         0x001A,  # WM_SETTINGCHANGE
         0,
-        ctypes.c_wchar_p("Environment"),
+        "Environment",
         0x0002,  # SMTO_ABORTIFHUNG
         5000,
         ctypes.byref(result),

@@ -67,6 +67,8 @@ def _enable_windows_vt() -> bool:
 
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel32.GetStdHandle.restype = wintypes.HANDLE
+        kernel32.GetConsoleMode.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+        kernel32.SetConsoleMode.argtypes = [wintypes.HANDLE, wintypes.DWORD]
         handle = kernel32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
         mode = wintypes.DWORD()
         if not kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
