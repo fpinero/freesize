@@ -19,7 +19,7 @@ It runs on macOS, Linux and Windows (PowerShell and cmd), needs Python 3.9 or ne
 Requirement: Python 3.9 or newer. Check it with `python3 --version` (macOS and Linux) or `python --version` (Windows). No other prior installation is needed.
 
 1. Get the code: `git clone https://github.com/fpinero/freesize.git`, or download and unzip the source code from the [latest release](https://github.com/fpinero/freesize/releases/latest).
-2. Enter the folder: `cd freesize` (`freesize-0.1.0` or similar if you downloaded the zip)
+2. Enter the folder: `cd freesize` (`freesize-<version>` if you downloaded the zip)
 3. Run the installer:
    - macOS and Linux: `python3 install.py`
    - Windows: `python install.py` (or `py install.py` if only the `py` launcher works)
