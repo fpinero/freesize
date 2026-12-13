@@ -100,6 +100,20 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(current, "/net/share")
         self.assertEqual(volumes[0].mountpoint, "/net/share")
 
+    def test_hidden_after_describe(self):
+        backend = fake_backend(self.entries, "/")
+        backend.is_hidden_after_describe = lambda entry, label, fstype: fstype == "hfs"
+        volumes, _ = collect(cwd="/x", backend=backend, measure_fn=fake_measure)
+        self.assertNotIn("/Volumes/Zeta", [v.mountpoint for v in volumes])
+
+        volumes, _ = collect(include_all=True, cwd="/x", backend=backend, measure_fn=fake_measure)
+        self.assertIn("/Volumes/Zeta", [v.mountpoint for v in volumes])
+
+        current_backend = fake_backend(self.entries, "/Volumes/Zeta")
+        current_backend.is_hidden_after_describe = backend.is_hidden_after_describe
+        volumes, _ = collect(cwd="/x", backend=current_backend, measure_fn=fake_measure)
+        self.assertEqual(volumes[0].mountpoint, "/Volumes/Zeta")
+
     def test_unmeasurable_current_is_dropped(self):
         volumes, current = collect(
             cwd="/x", backend=fake_backend(self.entries, "/broken"), measure_fn=fake_measure

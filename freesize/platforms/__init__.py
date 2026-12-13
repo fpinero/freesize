@@ -7,6 +7,12 @@ Every backend module exposes the same functions:
 - ``select(entries, current, include_all)``: entries to show. Pure function,
   the current volume is always kept.
 - ``describe(entry)``: ``(label, fstype)`` of a selected entry.
+
+Optional:
+
+- ``is_hidden_after_describe(entry, label, fstype)``: hide a selected entry
+  by default once its label is known (for example cloud drives that report
+  themselves as fixed disks). Ignored with ``--all`` and for the current drive.
 """
 
 from __future__ import annotations

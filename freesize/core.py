@@ -36,9 +36,17 @@ def collect(
     if current is not None and current not in mountpoints:
         entries.append(MountEntry(device=current, mountpoint=current))
 
+    hide = getattr(backend, "is_hidden_after_describe", None)
     volumes = []
     for entry in backend.select(entries, current, include_all):
         label, fstype = backend.describe(entry)
+        if (
+            hide is not None
+            and not include_all
+            and entry.mountpoint != current
+            and hide(entry, label, fstype)
+        ):
+            continue
         volume = measure_fn(entry.mountpoint, label, fstype)
         if volume is None:
             continue
