@@ -2,6 +2,16 @@
 
 Cuaderno de bitácora append-only en orden cronológico inverso (la entrada más reciente arriba). No se modifican ni eliminan entradas anteriores.
 
+## 2026-12-13: Corrección de ctypes en Windows y PR a main
+
+- Corregido: `SendMessageTimeoutW` recibía un `DWORD` de 4 bytes donde Windows de 64 bits escribe un `DWORD_PTR` de 8. Ahora se declaran `argtypes` y se pasa un `c_size_t`. También se declaran `argtypes` en `GetConsoleMode` y `SetConsoleMode`.
+- Creado `lessons.md` con las lecciones de esta sesión.
+- Verificación: tests y ruff en verde en local (Python 3.15 y 3.9) y CI en verde sobre `f799dc5` (run 49114673778), con el ciclo completo de instalación y desinstalación en Windows.
+- Abierta la PR de `feature/project-init` a `main`, sin merge. freesize queda instalado en este Mac con `python3 install.py`.
+- No verificado todavía:
+  - En Windows, los colores, la activación de VT y el ajuste al ancho de terminal. En CI la salida no es un TTY.
+  - La edición real del rc. En este Mac `~/.local/bin` ya estaba en el PATH, así que solo se ha probado en tests unitarios.
+
 ## 2026-12-13: Hitos 0 a 4, freesize v0.1.0 funcional en macOS, Linux y Windows
 
 Decisiones (acordadas con el usuario en el plan):
