@@ -168,6 +168,19 @@ class WindowsTest(unittest.TestCase):
         selected = windows.select(self.entries, "C:\\", include_all=True)
         self.assertEqual(mountpoints(selected), ["C:\\", "D:\\", "E:\\", "Z:\\"])
 
+    def test_google_drive_by_label(self):
+        self.assertTrue(windows.is_cloud_drive("Google Drive", []))
+        self.assertTrue(windows.is_cloud_drive("GOOGLE DRIVE", []))
+        self.assertFalse(windows.is_cloud_drive("Windows", ["Users", "Windows"]))
+
+    def test_google_drive_by_root_marker(self):
+        self.assertTrue(windows.is_cloud_drive("Work", ["My Drive", ".shortcut-targets-by-id"]))
+        self.assertFalse(windows.is_cloud_drive("Data", ["My Drive"]))
+
+    def test_google_drive_label_hides_without_listing(self):
+        entry = windows.make_entry("G:\\", windows.DRIVE_FIXED)
+        self.assertTrue(windows.is_hidden_after_describe(entry, "Google Drive", "FAT32"))
+
     def test_current_network_drive_is_kept(self):
         selected = windows.select(self.entries, "Z:\\", include_all=False)
         self.assertIn("Z:\\", mountpoints(selected))

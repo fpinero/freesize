@@ -2,6 +2,20 @@
 
 Cuaderno de bitácora append-only en orden cronológico inverso (la entrada más reciente arriba). No se modifican ni eliminan entradas anteriores.
 
+## 2026-12-13: Ocultar la unidad virtual de Google Drive en Windows
+
+- Hito 4 cerrado: el usuario instaló freesize en el Windows del trabajo y confirma que funciona bien.
+- Problema que reportó el usuario en el Windows del trabajo: aparece la unidad de Google Drive para escritorio, con un tamaño (478 GB) que no tiene nada que ver con su plan de 2 TB, y no aparece OneDrive.
+- Causa:
+  - Google Drive monta una unidad virtual que `GetDriveTypeW` reporta como "fixed".
+  - OneDrive es una carpeta dentro del perfil y no tiene letra de unidad, así que su espacio local forma parte de `C:`.
+- Solución: nuevo hook opcional de backend, `is_hidden_after_describe()`, que `core.collect()` aplica después de `describe()`.
+  - En Windows oculta la unidad si la etiqueta contiene "Google Drive", o si es fija y su raíz contiene `.shortcut-targets-by-id`.
+  - Sigue visible con `--all` o cuando es la unidad actual.
+- Verificación:
+  - Tests nuevos en `test_platforms` y `test_core`, en verde con Python 3.15 y 3.9. ruff limpio.
+  - La CI de Windows ejecuta el código, pero el runner no tiene Google Drive. La prueba real queda pendiente en el equipo del trabajo (ver `TODO.md`).
+
 ## 2026-12-13: Release v0.1.1
 
 - Se añadió al `README.md` la sección "Quick start" con los pasos de instalación (PR #3).

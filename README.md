@@ -68,7 +68,7 @@ What is hidden by default:
 
 - macOS: internal system volumes (`/System/Volumes/*`), `devfs`, `autofs` and network shares.
 - Linux: pseudo filesystems (`proc`, `tmpfs`, `overlay`...), snap loop devices, `/boot` partitions, network filesystems and duplicated bind mounts or btrfs subvolumes.
-- Windows: optical and network drives.
+- Windows: optical and network drives, and the Google Drive for desktop virtual drive (its size reflects Google's virtual disk, not your storage plan). OneDrive is a folder inside your profile, not a drive, so its local space counts as part of `C:`.
 
 The drive of the current directory is always shown, even when it would otherwise be hidden.
 
