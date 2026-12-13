@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.x"]
+        exclude:
+          # Python 3.9 builds are not published for Ubuntu 26.04.
+          - os: ubuntu-latest
+            python: "3.9"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run from the repository
+        run: |
+          python -m freesize --no-color
+          python -m freesize --all --no-color
+          python -m freesize --version
+
+      - name: Install, run and uninstall (macOS and Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python install.py
+          "$HOME/.local/bin/freesize" --no-color
+          python install.py --uninstall
+          test ! -e "$HOME/.local/bin/freesize"
+          test ! -e "$HOME/.local/share/freesize"
+          ! grep -s ">>> freesize >>>" "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile"
+
+      - name: Install, run and uninstall (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python install.py
+          if ($LASTEXITCODE -ne 0) { throw "install failed" }
+
+          $bin = Join-Path $env:LOCALAPPDATA "Programs\freesize\bin"
+          $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+          if (-not (($userPath -split ";") -contains $bin)) { throw "bin is not on the user Path: $userPath" }
+
+          # Resolve the command through PATH and PATHEXT, as a new console would.
+          $env:Path = "$bin;$env:Path"
+          freesize --no-color
+          if ($LASTEXITCODE -ne 0) { throw "freesize failed" }
+          cmd /c "freesize --no-color"
+          if ($LASTEXITCODE -ne 0) { throw "freesize failed in cmd.exe" }
+
+          python install.py --uninstall
+          if ($LASTEXITCODE -ne 0) { throw "uninstall failed" }
+          $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+          if (($userPath -split ";") -contains $bin) { throw "bin is still on the user Path" }
+          if (Test-Path (Join-Path $env:LOCALAPPDATA "Programs\freesize")) { throw "files were left behind" }
