@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import posixpath
 import shutil
 import sys
 from dataclasses import dataclass
@@ -135,7 +136,7 @@ def rc_remove(content: str) -> str:
 
 def rc_files(home: str, shell: str, platform: str) -> tuple[str, list[str]]:
     """Return (rc file to edit on install, every rc file to clean on uninstall)."""
-    name = os.path.basename(shell or "")
+    name = posixpath.basename(shell or "")
     candidates = [".zshrc", ".bashrc", ".bash_profile", ".profile"]
     if name == "zsh":
         target = ".zshrc"
@@ -144,7 +145,7 @@ def rc_files(home: str, shell: str, platform: str) -> tuple[str, list[str]]:
         target = ".bash_profile" if platform == "darwin" else ".bashrc"
     else:
         target = ".profile"
-    return os.path.join(home, target), [os.path.join(home, c) for c in candidates]
+    return posixpath.join(home, target), [posixpath.join(home, c) for c in candidates]
 
 
 def on_path(directory: str, path_env: str, sep: str = os.pathsep) -> bool:

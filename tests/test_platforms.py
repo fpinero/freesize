@@ -1,4 +1,5 @@
 import os
+import sys
 import tempfile
 import unittest
 
@@ -101,6 +102,7 @@ class MacOSTest(unittest.TestCase):
         )
         self.assertEqual(len(macos.select(entries, None, include_all=True)), 2)
 
+    @unittest.skipIf(sys.platform == "win32", "needs POSIX symlinks to /")
     def test_root_label_from_volumes_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
             os.mkdir(os.path.join(tmp, "Ext1Tb"))
