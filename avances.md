@@ -2,6 +2,11 @@
 
 Cuaderno de bitácora append-only en orden cronológico inverso (la entrada más reciente arriba). No se modifican ni eliminan entradas anteriores.
 
+## 2026-12-13: Release v0.1.2
+
+- Versión subida a 0.1.2 para publicar la ocultación de la unidad de Google Drive en Windows (PR #5).
+- Verificación: tests en local, CI en verde en la PR y `freesize --version` devuelve 0.1.2.
+
 ## 2026-12-13: Ocultar la unidad virtual de Google Drive en Windows
 
 - Hito 4 cerrado: el usuario instaló freesize en el Windows del trabajo y confirma que funciona bien.
