@@ -2,6 +2,13 @@
 
 Cuaderno de bitácora append-only en orden cronológico inverso (la entrada más reciente arriba). No se modifican ni eliminan entradas anteriores.
 
+## 2026-12-13: Release v0.1.0
+
+- PR #1 (`feature/project-init`) integrada en `main` con merge commit `e9a471b`, tras pasar los 12 checks. La CI de `main` también quedó en verde.
+- El usuario probó `freesize` instalado en este Mac desde varias ubicaciones y confirma que funciona bien.
+- Se sacan de `TODO.md` el merge y la etiqueta. Esta actualización se integra con su propia PR, y la etiqueta `v0.1.0` y la release de GitHub se crean sobre el `main` resultante.
+- Sigue pendiente la prueba en el Windows del trabajo.
+
 ## 2026-12-13: Corrección de ctypes en Windows y PR a main
 
 - Corregido: `SendMessageTimeoutW` recibía un `DWORD` de 4 bytes donde Windows de 64 bits escribe un `DWORD_PTR` de 8. Ahora se declaran `argtypes` y se pasa un `c_size_t`. También se declaran `argtypes` en `GetConsoleMode` y `SetConsoleMode`.
